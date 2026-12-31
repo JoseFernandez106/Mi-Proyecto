@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login · Jose Fernandez</title>
+  <title>Mi Sitio · Acceso</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -29,7 +29,7 @@
     }
     .card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -143,10 +143,12 @@
       margin-right: 8px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .hint { font-size: .75rem; color: var(--muted); margin: -8px 0 14px; }
   </style>
 </head>
 <body>
   <div class="card">
+
     <!-- LOGIN -->
     <section id="view-login">
       <h1>Iniciar sesión</h1>
@@ -170,7 +172,6 @@
         <input id="login-password" type="password" placeholder="••••••••" required autocomplete="current-password" />
         <button type="submit" class="btn-primary" id="btn-login">Entrar</button>
       </form>
-
       <div id="msg-login" class="message"></div>
 
       <div class="links">
@@ -211,11 +212,35 @@
       </div>
     </section>
 
-    <!-- SESIÓN INICIADA -->
-    <section id="view-user" class="hidden user-box">
-      <div class="avatar" id="user-avatar">?</div>
-      <h1 id="user-name">Usuario</h1>
-      <p class="subtitle" id="user-email"></p>
+    <!-- COMPLETAR PERFIL -->
+    <section id="view-setup" class="hidden">
+      <h1>Completa tu perfil</h1>
+      <p class="subtitle">Necesitamos estos datos para continuar</p>
+      <form id="form-setup">
+        <label for="setup-name">Nombre completo</label>
+        <input id="setup-name" type="text" placeholder="Tu nombre" required autocomplete="name" />
+
+        <label for="setup-username">Nombre de usuario</label>
+        <input id="setup-username" type="text" placeholder="usuario123" required pattern="[a-zA-Z0-9_]{3,20}" autocomplete="username" />
+        <p class="hint">3–20 caracteres: letras, números o guion bajo</p>
+
+        <label for="setup-bio">Biografía (opcional)</label>
+        <input id="setup-bio" type="text" placeholder="Cuéntanos algo de ti" maxlength="120" />
+
+        <button type="submit" class="btn-primary" id="btn-setup">Guardar y continuar</button>
+      </form>
+      <div id="msg-setup" class="message"></div>
+      <div class="links">
+        <span class="link" id="setup-logout">Cerrar sesión</span>
+      </div>
+    </section>
+
+    <!-- INICIO (PÁGINA PRINCIPAL) -->
+    <section id="view-home" class="hidden user-box">
+      <div class="avatar" id="home-avatar">?</div>
+      <h1 id="home-name">Usuario</h1>
+      <p class="subtitle" id="home-username"></p>
+      <p class="subtitle" id="home-email"></p>
       <button class="logout" id="btn-logout">Cerrar sesión</button>
     </section>
 
@@ -238,24 +263,35 @@
       GoogleAuthProvider,
       GithubAuthProvider,
       sendPasswordResetEmail,
-      signOut
+      signOut,
+      updateProfile
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      runTransaction,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // 🔴 REEMPLAZA ESTO POR TU CONFIG DE FIREBASE
+    // 🔴 Config de Firebase (ya integrada con tu proyecto)
     const firebaseConfig = {
-      apiKey: "TU_API_KEY",
-      authDomain: "TU_PROYECTO.firebaseapp.com",
-      projectId: "TU_PROYECTO",
-      storageBucket: "TU_PROYECTO.appspot.com",
-      messagingSenderId: "TU_SENDER_ID",
-      appId: "TU_APP_ID"
+      apiKey: "AIzaSyDHwrvZSORVRSAROqxuxmZFQ4tfkaE0S9Y",
+      authDomain: "josefernandez-org.firebaseapp.com",
+      projectId: "josefernandez-org",
+      storageBucket: "josefernandez-org.firebasestorage.app",
+      messagingSenderId: "773720584635",
+      appId: "1:773720584635:web:700a2ee86b66a0ad7a949e",
+      measurementId: "G-CMHZHHBTLM"
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
 
     const $ = (id) => document.getElementById(id);
-    const views = ["view-login", "view-register", "view-forgot", "view-user", "view-loading"];
+    const views = ["view-login", "view-register", "view-forgot", "view-setup", "view-home", "view-loading"];
 
     function showView(id) {
       views.forEach(v => $(v).classList.toggle("hidden", v !== id));
@@ -266,7 +302,6 @@
       el.textContent = text;
       el.className = `message show ${type}`;
     }
-
     function clearMessage(elId) {
       const el = $(elId);
       el.textContent = "";
@@ -326,9 +361,8 @@
       btn.innerHTML = '<span class="spinner"></span>Enviando...';
       try {
         await sendPasswordResetEmail(auth, $("forgot-email").value.trim());
-      } catch (err) {
-        // Por seguridad mostramos éxito igualmente
-      } finally {
+      } catch (err) {}
+      finally {
         btn.disabled = false;
         btn.textContent = "Enviar enlace";
         showMessage("msg-forgot", "Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña.", "success");
@@ -338,40 +372,114 @@
     // ---- Google ----
     $("btn-google").addEventListener("click", async () => {
       clearMessage("msg-login");
-      try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
-      } catch (err) {
-        if (err.code !== "auth/popup-closed-by-user") {
-          showMessage("msg-login", "No se pudo iniciar sesión con Google.", "error");
-        }
+      try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+      catch (err) {
+        if (err.code !== "auth/popup-closed-by-user") showMessage("msg-login", "No se pudo iniciar sesión con Google.", "error");
       }
     });
 
     // ---- GitHub ----
     $("btn-github").addEventListener("click", async () => {
       clearMessage("msg-login");
-      try {
-        await signInWithPopup(auth, new GithubAuthProvider());
-      } catch (err) {
-        if (err.code !== "auth/popup-closed-by-user") {
-          showMessage("msg-login", "No se pudo iniciar sesión con GitHub.", "error");
-        }
+      try { await signInWithPopup(auth, new GithubAuthProvider()); }
+      catch (err) {
+        if (err.code !== "auth/popup-closed-by-user") showMessage("msg-login", "No se pudo iniciar sesión con GitHub.", "error");
       }
     });
 
-    // ---- Cerrar sesión ----
+    // ---- Completar perfil ----
+    $("form-setup").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMessage("msg-setup");
+      const user = auth.currentUser;
+      if (!user) return;
+
+      const name = $("setup-name").value.trim();
+      const usernameRaw = $("setup-username").value.trim();
+      const username = usernameRaw.toLowerCase();
+      const bio = $("setup-bio").value.trim();
+
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(usernameRaw)) {
+        showMessage("msg-setup", "El nombre de usuario debe tener 3–20 caracteres (letras, números o _).", "error");
+        return;
+      }
+
+      const btn = $("btn-setup");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Guardando...';
+
+      try {
+        // Reservar username único en transacción
+        await runTransaction(db, async (tx) => {
+          const usernameRef = doc(db, "usernames", username);
+          const usernameSnap = await tx.get(usernameRef);
+          if (usernameSnap.exists()) {
+            throw new Error("USERNAME_TAKEN");
+          }
+          tx.set(usernameRef, { uid: user.uid, createdAt: serverTimestamp() });
+
+          const userRef = doc(db, "users", user.uid);
+          tx.set(userRef, {
+            uid: user.uid,
+            name,
+            username,
+            bio,
+            email: user.email || "",
+            photoURL: user.photoURL || "",
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        });
+
+        // Actualizar displayName en Auth
+        await updateProfile(user, { displayName: name });
+
+        // Ir a inicio
+        renderHome(user, { name, username, email: user.email });
+      } catch (err) {
+        if (err.message === "USERNAME_TAKEN") {
+          showMessage("msg-setup", "Ese nombre de usuario ya está en uso. Elige otro.", "error");
+        } else {
+          showMessage("msg-setup", "No se pudo guardar el perfil. Inténtalo de nuevo.", "error");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Guardar y continuar";
+      }
+    });
+
+    $("setup-logout").addEventListener("click", () => signOut(auth));
     $("btn-logout").addEventListener("click", () => signOut(auth));
 
+    function renderHome(user, profile) {
+      const name = profile?.name || user.displayName || (user.email ? user.email.split("@")[0] : "Usuario");
+      const username = profile?.username ? "@" + profile.username : "";
+      $("home-name").textContent = name;
+      $("home-username").textContent = username;
+      $("home-email").textContent = user.email || "";
+      $("home-avatar").textContent = name.charAt(0).toUpperCase();
+      showView("view-home");
+    }
+
     // ---- Estado de autenticación ----
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        const name = user.displayName || user.email.split("@")[0];
-        $("user-name").textContent = name;
-        $("user-email").textContent = user.email || "";
-        $("user-avatar").textContent = name.charAt(0).toUpperCase();
-        showView("view-user");
-      } else {
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
         showView("view-login");
+        return;
+      }
+      showView("view-loading");
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists() && snap.data().username) {
+          renderHome(user, snap.data());
+        } else {
+          // Precargar nombre si viene de Google/GitHub
+          if (user.displayName) $("setup-name").value = user.displayName;
+          showView("view-setup");
+        }
+      } catch (err) {
+        // Si Firestore falla, al menos mostrar setup para no bloquear
+        showView("view-setup");
       }
     });
   </script>
