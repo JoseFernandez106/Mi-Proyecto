@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://josefernandez.dpdns.org/sitemap.xml
