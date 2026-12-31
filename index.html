@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>José Fernández | Web Oficial & Cursos</title>
+  <meta name="description" content="Portafolio oficial, servicios digitales, tienda de cursos y contacto de José Fernández." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-weight='800' font-size='26'%3EJF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+
+    /* ===== TOKENS & THEMES ===== */
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.14);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --max-width: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elev: #111a2e;
+      --bg-card: #162238;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --nav-bg: rgba(11, 17, 32, 0.88);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #0284c7;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --nav-bg: rgba(248, 250, 252, 0.9);
+    }
+
+    html[data-theme="classic"] {
+      --bg: #f5efe6;
+      --bg-elev: #efe6d8;
+      --bg-card: #faf6f0;
+      --text: #2c241b;
+      --text-muted: #6c5b48;
+      --border: rgba(44, 36, 27, 0.18);
+      --primary: #8c5a2b;
+      --primary-hover: #6e451e;
+      --accent: #b07d4f;
+      --danger: #9f2d2d;
+      --success: #3e6b48;
+      --nav-bg: rgba(245, 239, 230, 0.94);
+    }
+    html[data-theme="classic"] h1,
+    html[data-theme="classic"] h2,
+    html[data-theme="classic"] .brand-text {
+      font-family: var(--font-serif);
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-link {
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-main {
+      flex: 1;
+      padding: 36px 0 64px;
+    }
+
+    .section-header { margin-bottom: 28px; }
+    .section-header h1, .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 36px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover { color: var(--primary); }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .mobile-only { display: none; }
+
+    @media (max-width: 860px) {
+      .mobile-only { display: inline-flex; }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--bg-elev);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 14px;
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.28s ease, opacity 0.28s ease;
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    /* ===== COMPONENTS ===== */
+    .hidden { display: none !important; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 7px 14px; font-size: 0.85rem; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--bg-elev) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 5vw, 56px);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      background: var(--bg-elev);
+    }
+    .course-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0;
+    }
+
+    /* Forms */
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; font-weight: 500; }
+    input, textarea, select {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+
+    /* User Menu */
+    .user-menu { position: relative; }
+    .avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    .dropdown {
+      position: absolute;
+      right: 0;
+      top: 46px;
+      min-width: 220px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 200;
+    }
+    .dropdown-header {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+      display: flex;
+      flex-direction: column;
+    }
+    .dropdown-header small { color: var(--text-muted); word-break: break-all; }
+    .dropdown a, .dropdown button {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .dropdown a:hover, .dropdown button:hover { background: var(--bg-elev); }
+    .danger-text { color: var(--danger); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+    }
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .auth-tab {
+      flex: 1;
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .auth-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .auth-form { display: flex; flex-direction: column; gap: 12px; }
+    .divider { text-align: center; margin: 16px 0; color: var(--text-muted); font-size: 0.85rem; }
+    .oauth-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      min-width: 240px;
+    }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.success { border-left-color: var(--success); }
+
+    /* Video embed */
+    .video-embed {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      margin: 12px 0;
+    }
+    .video-embed iframe, .video-embed video {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+
+    /* ===== ADMIN ===== */
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .admin-tab {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .admin-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .stat-card .stat-value { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-card .stat-label { font-size: 0.85rem; color: var(--text-muted); }
+    .block-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .block-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter { animation: fadeInUp 0.35s ease forwards; }
+    .reveal { animation: fadeInUp 0.45s ease both; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" data-route="inicio">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="16" fill="#2563eb"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="26">JF</text>
+        </svg>
+        <span class="brand-text">José Fernández</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio" class="nav-link active" data-route="inicio" data-i18n="nav.home">Inicio</a>
+        <a href="#acerca" class="nav-link" data-route="acerca" data-i18n="nav.about">Acerca de mí</a>
+        <a href="#servicios" class="nav-link" data-route="servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#tienda" class="nav-link" data-route="tienda" data-i18n="nav.shop">Cursos</a>
+        <a href="#contacto" class="nav-link" data-route="contacto" data-i18n="nav.contact">Contacto</a>
+        <a href="#admin" class="nav-link admin-only hidden" id="navAdminLink" data-route="admin" data-i18n="nav.admin">Panel Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="icon-btn" title="Cambiar idioma / Switch language">ES</button>
+        <button id="themeToggle" class="icon-btn" title="Cambiar tema (Oscuro / Claro / Clásico)">🌙</button>
+        <button id="authOpenBtn" class="btn btn-sm btn-primary" data-i18n="nav.login">Acceder</button>
+        <div id="userMenu" class="user-menu hidden">
+          <button id="userMenuBtn" class="avatar-btn" aria-label="Usuario">
+            <img id="userAvatar" alt="User" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23334155'/%3E%3Ccircle cx='32' cy='24' r='10' fill='%23cbd5e1'/%3E%3Cpath d='M14 52c0-9.941 8.059-18 18-18s18 8.059 18 18' fill='%23cbd5e1'/%3E%3C/svg%3E" />
+          </button>
+          <div id="userDropdown" class="dropdown hidden">
+            <div class="dropdown-header">
+              <strong id="userDisplayName">Usuario</strong>
+              <small id="userEmail"></small>
+            </div>
+            <a href="#perfil" data-route="perfil" data-i18n="nav.profile">Mi Cuenta / Cursos</a>
+            <a href="#admin" data-route="admin" class="admin-only hidden" id="dropAdminLink" data-i18n="nav.admin">Panel Admin</a>
+            <button id="logoutBtn" class="danger-text" data-i18n="nav.logout">Cerrar sesión</button>
+          </div>
+        </div>
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Container -->
+  <main id="app" class="app-main">
+    <section class="container page-enter">
+      <div class="hero">
+        <span class="badge">Bienvenido</span>
+        <h1>Hola, soy José Fernández</h1>
+        <p>Explora mi información, servicios digitales y tienda de cursos en una web rápida, adaptable y editable en tiempo real.</p>
+        <div class="hero-actions">
+          <a href="#acerca" class="btn btn-primary">Conocer mi info</a>
+          <a href="#tienda" class="btn btn-outline">Ver Cursos</a>
+          <a href="#contacto" class="btn btn-outline">Contacto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>José Fernández</strong>
+        <p data-i18n="footer.tagline">Construyendo soluciones digitales, sitios web y formación práctica.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio" data-route="inicio" data-i18n="nav.home">Inicio</a>
+        <a href="#acerca" data-route="acerca" data-i18n="nav.about">Acerca de mí</a>
+        <a href="#servicios" data-route="servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#tienda" data-route="tienda" data-i18n="nav.shop">Cursos</a>
+        <a href="#contacto" data-route="contacto" data-i18n="nav.contact">Contacto</a>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; <span id="yearNow"></span> josefernandez.dpdns.org</span>
+        <a href="mailto:contacto@josefernandez.dpdns.org">contacto@josefernandez.dpdns.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="authBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="authCloseBtn">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login" data-i18n="auth.login">Iniciar sesión</button>
+        <button class="auth-tab" data-auth-tab="register" data-i18n="auth.register">Registrarse</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>
+          <span data-i18n="auth.email">Correo electrónico</span>
+          <input type="email" id="loginEmail" required placeholder="tu@correo.com" />
+        </label>
+        <label>
+          <span data-i18n="auth.password">Contraseña</span>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="auth.loginBtn">Entrar</button>
+        <button type="button" id="forgotPasswordBtn" class="link-btn" data-i18n="auth.forgot">¿Olvidaste tu contraseña?</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label>
+          <span data-i18n="auth.name">Nombre completo</span>
+          <input type="text" id="regName" required placeholder="Tu nombre" />
+        </label>
+        <label>
+          <span data-i18n="auth.email">Correo electrónico</span>
+          <input type="email" id="regEmail" required placeholder="tu@correo.com" />
+        </label>
+        <label>
+          <span data-i18n="auth.password">Contraseña</span>
+          <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="auth.registerBtn">Crear cuenta</button>
+      </form>
+
+      <div class="divider"><span data-i18n="auth.or">o continúa con</span></div>
+
+      <div class="oauth-buttons">
+        <button type="button" id="googleLoginBtn" class="btn btn-outline btn-block"><span>Google</span></button>
+        <button type="button" id="githubLoginBtn" class="btn btn-outline btn-block"><span>GitHub</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Single-File Application Module + Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      signInWithPopup,
+      GoogleAuthProvider,
+      GithubAuthProvider,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+
+    // ===== CONFIG =====
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHwrvZSORVRSAROqxuxmZFQ4tfkaE0S9Y",
+      authDomain: "josefernandez-org.firebaseapp.com",
+      databaseURL: "https://josefernandez-org-default-rtdb.firebaseio.com",
+      projectId: "josefernandez-org",
+      storageBucket: "josefernandez-org.firebasestorage.app",
+      messagingSenderId: "773720584635",
+      appId: "1:773720584635:web:700a2ee86b66a0ad7a949e",
+      measurementId: "G-CMHZHHBTLM"
+    };
+
+    const ADMIN_EMAILS = [
+      "contacto@josefernandez.dpdns.org",
+      "fernandezsuarezjosedavid.106@gmail.com"
+    ];
+
+    const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23334155'/%3E%3Ccircle cx='32' cy='24' r='10' fill='%23cbd5e1'/%3E%3Cpath d='M14 52c0-9.941 8.059-18 18-18s18 8.059 18 18' fill='%23cbd5e1'/%3E%3C/svg%3E";
+
+    const I18N = {
+      es: {
+        "nav.home": "Inicio",
+        "nav.about": "Acerca de mí",
+        "nav.services": "Servicios",
+        "nav.shop": "Cursos",
+        "nav.contact": "Contacto",
+        "nav.admin": "Panel Admin",
+        "nav.login": "Acceder",
+        "nav.profile": "Mi Cuenta / Cursos",
+        "nav.logout": "Cerrar sesión",
+        "footer.tagline": "Construyendo soluciones digitales, sitios web y formación práctica.",
+        "auth.login": "Iniciar sesión",
+        "auth.register": "Registrarse",
+        "auth.email": "Correo electrónico",
+        "auth.password": "Contraseña",
+        "auth.name": "Nombre completo",
+        "auth.loginBtn": "Entrar",
+        "auth.registerBtn": "Crear cuenta",
+        "auth.forgot": "¿Olvidaste tu contraseña?",
+        "auth.or": "o continúa con"
+      },
+      en: {
+        "nav.home": "Home",
+        "nav.about": "About Me",
+        "nav.services": "Services",
+        "nav.shop": "Courses",
+        "nav.contact": "Contact",
+        "nav.admin": "Admin Panel",
+        "nav.login": "Sign In",
+        "nav.profile": "My Account / Courses",
+        "nav.logout": "Sign Out",
+        "footer.tagline": "Building digital solutions, websites, and practical training.",
+        "auth.login": "Sign In",
+        "auth.register": "Register",
+        "auth.email": "Email address",
+        "auth.password": "Password",
+        "auth.name": "Full name",
+        "auth.loginBtn": "Sign In",
+        "auth.registerBtn": "Create Account",
+        "auth.forgot": "Forgot your password?",
+        "auth.or": "or continue with"
+      }
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    isSupported().then((ok) => { if (ok) getAnalytics(app); }).catch(() => {});
+
+    const googleProvider = new GoogleAuthProvider();
+    const githubProvider = new GithubAuthProvider();
+
+    let currentUser = null;
+    let currentLang = localStorage.getItem("jf_lang") || "es";
+    let activeAdminTab = "builder";
+    let activeBuilderPage = "inicio";
+
+    // ===== HELPERS =====
+    function isAdmin(user) {
+      return !!(user && user.email && ADMIN_EMAILS.includes(user.email.toLowerCase()));
+    }
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.3s ease";
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    // ===== THEME =====
+    const THEMES = ["dark", "light", "classic"];
+    const THEME_ICONS = { dark: "🌙", light: "☀️", classic: "📜" };
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("jf_theme", theme);
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.textContent = THEME_ICONS[theme] || "🌙";
+    }
+
+    // ===== I18N =====
+    function applyTranslations() {
+      const dict = I18N[currentLang] || I18N.es;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const btn = document.getElementById("langToggle");
+      if (btn) btn.textContent = currentLang.toUpperCase();
+    }
+
+    // ===== FIRESTORE =====
+    async function syncUserDoc(user) {
+      if (!user) return;
+      try {
+        await setDoc(doc(db, "users", user.uid), {
+          uid: user.uid,
+          email: user.email || "",
+          displayName: user.displayName || user.email?.split("@")[0] || "Usuario",
+          photoURL: user.photoURL || "",
+          isAdmin: isAdmin(user),
+          lastLogin: serverTimestamp()
+        }, { merge: true });
+      } catch (e) {}
+    }
+
+    async function getPageBlocks(pageId) {
+      try {
+        const snap = await getDoc(doc(db, "pages", pageId));
+        if (snap.exists() && Array.isArray(snap.data().blocks)) return snap.data().blocks;
+      } catch (_) {}
+      return [];
+    }
+
+    async function savePageBlocks(pageId, blocks) {
+      return setDoc(doc(db, "pages", pageId), { blocks, updatedAt: serverTimestamp() }, { merge: true });
+    }
+
+    async function getCourses() {
+      try {
+        const q = query(collection(db, "courses"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function saveCourse(courseData) {
+      return addDoc(collection(db, "courses"), { ...courseData, createdAt: serverTimestamp() });
+    }
+
+    async function deleteCourse(id) {
+      return deleteDoc(doc(db, "courses", id));
+    }
+
+    async function recordPageVisit(route) {
+      try {
+        await addDoc(collection(db, "visits"), {
+          route,
+          timestamp: serverTimestamp(),
+          userAgent: navigator.userAgent.slice(0, 120)
+        });
+      } catch (_) {}
+    }
+
+    async function getStatsSummary() {
+      const out = { visits: 0, users: 0, courses: 0 };
+      try { out.visits = (await getDocs(collection(db, "visits"))).size; } catch (_) {}
+      try { out.users = (await getDocs(collection(db, "users"))).size; } catch (_) {}
+      try { out.courses = (await getDocs(collection(db, "courses"))).size; } catch (_) {}
+      return out;
+    }
+
+    // ===== DYNAMIC BLOCKS =====
+    function renderDynamicBlocks(blocks = []) {
+      if (!blocks.length) return "";
+      return blocks.map((b) => {
+        const title = escapeHTML(b.title || "");
+        const content = escapeHTML(b.content || "");
+        const url = escapeHTML(b.url || "#");
+        const btnText = escapeHTML(b.btnText || "Ver más");
+
+        if (b.type === "title") return `<div class="section-header reveal"><h2>${title}</h2><p>${content}</p></div>`;
+        if (b.type === "text") return `<div class="card reveal" style="margin-bottom:16px;"><h3>${title}</h3><p>${content}</p></div>`;
+        if (b.type === "image") return `<div class="card reveal" style="margin-bottom:16px;">${title ? `<h3>${title}</h3>` : ""}<img src="${url}" alt="${title}" style="border-radius:12px;margin:10px 0;" /><p>${content}</p></div>`;
+        if (b.type === "video") {
+          const isYT = url.includes("youtube.com") || url.includes("youtu.be");
+          const embed = isYT
+            ? `<div class="video-embed"><iframe src="${url.replace("watch?v=", "embed/")}" allowfullscreen></iframe></div>`
+            : `<div class="video-embed"><video src="${url}" controls></video></div>`;
+          return `<div class="card reveal" style="margin-bottom:16px;">${title ? `<h3>${title}</h3>` : ""}${embed}<p>${content}</p></div>`;
+        }
+        if (b.type === "button") {
+          return `<div class="reveal" style="margin:16px 0;"><a href="${url}" class="btn btn-primary" ${url.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>${btnText}</a></div>`;
+        }
+        return "";
+      }).join("");
+    }
+
+    // ===== VIEWS =====
+    const DEFAULT_COURSES = [
+      {
+        title: "Desarrollo Web Moderno desde Cero",
+        description: "Aprende HTML5, CSS3, JavaScript y despliegue en GitHub Pages paso a paso.",
+        price: "$19 USD",
+        image: "",
+        buyUrl: "mailto:contacto@josefernandez.dpdns.org?subject=Compra%20Curso%20Desarrollo%20Web"
+      },
+      {
+        title: "Firebase para Proyectos Web Reales",
+        description: "Autenticación, base de datos Firestore y paneles de administración sin servidor.",
+        price: "$29 USD",
+        image: "",
+        buyUrl: "mailto:contacto@josefernandez.dpdns.org?subject=Compra%20Curso%20Firebase"
+      }
+    ];
+
+    async function renderShopView() {
+      const isEn = currentLang === "en";
+      let courses = await getCourses();
+      if (!courses.length) courses = DEFAULT_COURSES;
+
+      const cards = courses.map((c) => `
+        <article class="card course-card reveal">
+          ${c.image ? `<img src="${escapeHTML(c.image)}" alt="${escapeHTML(c.title)}" />` : ""}
+          <span class="badge">${isEn ? "Course" : "Curso"}</span>
+          <h3>${escapeHTML(c.title)}</h3>
+          <p style="color:var(--text-muted);margin-top:6px;">${escapeHTML(c.description)}</p>
+          <div class="course-price">${escapeHTML(c.price || "Gratis")}</div>
+          <a href="${escapeHTML(c.buyUrl || "mailto:contacto@josefernandez.dpdns.org")}" class="btn btn-primary btn-block" ${String(c.buyUrl || "").startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+            ${isEn ? "Buy / Request Access" : "Comprar / Solicitar acceso"}
+          </a>
+        </article>
+      `).join("");
+
+      return `
+        <section class="container page-enter">
+          <div class="section-header">
+            <span class="badge">${isEn ? "Course Store" : "Tienda de Cursos"}</span>
+            <h1>${isEn ? "Available Courses" : "Cursos disponibles"}</h1>
+            <p>${isEn ? "Manage and publish courses directly from the Admin Panel." : "Puedes crear, editar y publicar cursos fácilmente desde tu Panel Admin."}</p>
+          </div>
+          <div class="grid-3">${cards}</div>
+        </section>
+      `;
+    }
+
+    function renderContactView() {
+      const isEn = currentLang === "en";
+      return `
+        <section class="container page-enter">
+          <div class="section-header">
+            <span class="badge">${isEn ? "Contact" : "Contacto"}</span>
+            <h1>${isEn ? "Send me a direct email" : "Envíame un correo directo"}</h1>
+            <p>${isEn
+              ? "Fill out this form and your email app (Gmail, Outlook, etc.) will open automatically with your message ready to send."
+              : "Completa el formulario y se abrirá automáticamente tu app de correo (Gmail, Outlook, etc.) con el mensaje listo para enviar a contacto@josefernandez.dpdns.org."}</p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <form id="contactMailForm" class="form-stack">
+                <label><span>${isEn ? "Your Name" : "Tu nombre"}</span><input type="text" id="cName" required placeholder="${isEn ? "Full name" : "Nombre completo"}" /></label>
+                <label><span>${isEn ? "Subject" : "Asunto"}</span><input type="text" id="cSubject" required placeholder="${isEn ? "Course inquiry / Service" : "Consulta de curso / Servicio"}" /></label>
+                <label><span>${isEn ? "Message" : "Mensaje"}</span><textarea id="cMessage" rows="5" required placeholder="${isEn ? "Write your message here..." : "Escribe tu mensaje aquí..."}"></textarea></label>
+                <button type="submit" class="btn btn-primary">✉️ ${isEn ? "Open in Email App" : "Abrir en mi app de correo (Gmail / Mail)"}</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>${isEn ? "Direct Info" : "Información directa"}</h3>
+              <p style="color:var(--text-muted);margin:10px 0;">${isEn ? "You can also write directly to:" : "También puedes escribir directamente a:"}</p>
+              <p><strong>Email:</strong> <a href="mailto:contacto@josefernandez.dpdns.org" style="color:var(--accent);">contacto@josefernandez.dpdns.org</a></p>
+              <p style="margin-top:8px;"><strong>Web:</strong> josefernandez.dpdns.org</p>
+              <div style="margin-top:18px;">
+                <a href="mailto:contacto@josefernandez.dpdns.org?subject=Contacto%20desde%20la%20Web" class="btn btn-outline">${isEn ? "Quick Email" : "Correo rápido"}</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function bindContactEvents() {
+      const form = document.getElementById("contactMailForm");
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cName").value.trim();
+        const subject = document.getElementById("cSubject").value.trim();
+        const message = document.getElementById("cMessage").value.trim();
+        const body = `Hola José,\n\nSoy ${name}.\n\n${message}`;
+        window.location.href = `mailto:contacto@josefernandez.dpdns.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
+
+    // ===== ADMIN PANEL =====
+    async function renderAdminView() {
+      if (!isAdmin(currentUser)) {
+        return `
+          <section class="container page-enter">
+            <div class="card">
+              <h2>Acceso restringido</h2>
+              <p style="color:var(--text-muted);margin-top:8px;">
+                Solo los correos administradores autorizados (<strong>contacto@josefernandez.dpdns.org</strong> y <strong>fernandezsuarezjosedavid.106@gmail.com</strong>) pueden acceder a este panel.
+              </p>
+            </div>
+          </section>
+        `;
+      }
+      return `
+        <section class="container page-enter">
+          <div class="section-header">
+            <span class="badge">Administrador</span>
+            <h1>Panel de Control Visual</h1>
+            <p>Edita secciones, agrega texto, títulos, imágenes, videos, botones y gestiona tu tienda de cursos sin tocar el código.</p>
+          </div>
+          <div class="admin-tabs">
+            <button class="admin-tab ${activeAdminTab === "builder" ? "active" : ""}" data-admin-tab="builder">🎨 Editor Visual (tipo Wix)</button>
+            <button class="admin-tab ${activeAdminTab === "courses" ? "active" : ""}" data-admin-tab="courses">🛒 Tienda de Cursos</button>
+            <button class="admin-tab ${activeAdminTab === "stats" ? "active" : ""}" data-admin-tab="stats">📊 Estadísticas</button>
+          </div>
+          <div id="adminTabContent"></div>
+        </section>
+      `;
+    }
+
+    async function loadAdminTab() {
+      const container = document.getElementById("adminTabContent");
+      if (!container) return;
+
+      if (activeAdminTab === "stats") {
+        const stats = await getStatsSummary();
+        container.innerHTML = `
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-value">${stats.visits}</div><div class="stat-label">Visitas registradas</div></div>
+            <div class="stat-card"><div class="stat-value">${stats.users}</div><div class="stat-label">Usuarios registrados</div></div>
+            <div class="stat-card"><div class="stat-value">${stats.courses}</div><div class="stat-label">Cursos publicados</div></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeAdminTab === "courses") {
+        const courses = await getCourses();
+        container.innerHTML = `
+          <div class="grid-2">
+            <div class="card">
+              <h3>Agregar nuevo curso</h3>
+              <form id="addCourseForm" class="form-stack" style="margin-top:12px;">
+                <label>Título <input id="courseTitle" required placeholder="Ej. Curso de HTML y CSS" /></label>
+                <label>Descripción <textarea id="courseDesc" rows="3" required></textarea></label>
+                <label>Precio <input id="coursePrice" required placeholder="$19 USD" /></label>
+                <label>URL de imagen (opcional) <input id="courseImg" placeholder="https://..." /></label>
+                <label>Enlace de compra / correo <input id="courseBuyUrl" placeholder="mailto:contacto@josefernandez.dpdns.org" /></label>
+                <button type="submit" class="btn btn-primary">Publicar curso</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Cursos actuales (${courses.length})</h3>
+              <div style="margin-top:12px;">
+                ${courses.length ? courses.map((c) => `
+                  <div class="block-item">
+                    <div><strong>${escapeHTML(c.title)}</strong><div style="font-size:0.85rem;color:var(--text-muted);">${escapeHTML(c.price)}</div></div>
+                    <button class="btn btn-sm btn-danger" data-del-course="${c.id}">Eliminar</button>
+                  </div>
+                `).join("") : '<p style="color:var(--text-muted);">Aún no has creado cursos en Firestore.</p>'}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("addCourseForm")?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            await saveCourse({
+              title: document.getElementById("courseTitle").value.trim(),
+              description: document.getElementById("courseDesc").value.trim(),
+              price: document.getElementById("coursePrice").value.trim(),
+              image: document.getElementById("courseImg").value.trim(),
+              buyUrl: document.getElementById("courseBuyUrl").value.trim() || "mailto:contacto@josefernandez.dpdns.org"
+            });
+            showToast("Curso publicado correctamente", "success");
+            loadAdminTab();
+          } catch (err) { showToast(err.message, "error"); }
+        });
+
+        document.querySelectorAll("[data-del-course]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            try {
+              await deleteCourse(btn.getAttribute("data-del-course"));
+              showToast("Curso eliminado", "info");
+              loadAdminTab();
+            } catch (err) { showToast(err.message, "error"); }
+          });
+        });
+        return;
+      }
+
+      const blocks = await getPageBlocks(activeBuilderPage);
+      container.innerHTML = `
+        <div class="card" style="margin-bottom:20px;">
+          <label style="max-width:300px;">
+            <span>Sección a editar</span>
+            <select id="builderPageSelect">
+              <option value="inicio" ${activeBuilderPage === "inicio" ? "selected" : ""}>Inicio</option>
+              <option value="acerca" ${activeBuilderPage === "acerca" ? "selected" : ""}>Acerca de mí</option>
+              <option value="servicios" ${activeBuilderPage === "servicios" ? "selected" : ""}>Servicios</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Agregar bloque a "${activeBuilderPage}"</h3>
+            <form id="addBlockForm" class="form-stack" style="margin-top:12px;">
+              <label>
+                Tipo de bloque
+                <select id="bType">
+                  <option value="title">Título y subtítulo</option>
+                  <option value="text">Tarjeta de texto</option>
+                  <option value="image">Imagen con descripción</option>
+                  <option value="video">Video (YouTube o MP4)</option>
+                  <option value="button">Botón con enlace activo</option>
+                </select>
+              </label>
+              <label>Título <input id="bTitle" placeholder="Ej. Nuevo proyecto" /></label>
+              <label>Contenido / Descripción <textarea id="bContent" rows="3"></textarea></label>
+              <label>URL (imagen, video o enlace del botón) <input id="bUrl" placeholder="https://..." /></label>
+              <label>Texto del botón (si aplica) <input id="bBtnText" placeholder="Ver más" /></label>
+              <button type="submit" class="btn btn-primary">Guardar bloque en Firebase</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Bloques en "${activeBuilderPage}" (${blocks.length})</h3>
+            <div style="margin-top:12px;">
+              ${blocks.length ? blocks.map((b, i) => `
+                <div class="block-item">
+                  <div><span class="badge">${escapeHTML(b.type)}</span><div><strong>${escapeHTML(b.title || b.btnText || "Bloque")}</strong></div></div>
+                  <div class="block-actions">
+                    <button class="btn btn-sm btn-outline" data-move-up="${i}">↑</button>
+                    <button class="btn btn-sm btn-outline" data-move-down="${i}">↓</button>
+                    <button class="btn btn-sm btn-danger" data-del-block="${i}">✕</button>
+                  </div>
+                </div>
+              `).join("") : '<p style="color:var(--text-muted);">No hay bloques personalizados aún en esta sección.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("builderPageSelect")?.addEventListener("change", (e) => {
+        activeBuilderPage = e.target.value;
+        loadAdminTab();
+      });
+
+      document.getElementById("addBlockForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const newBlock = {
+          type: document.getElementById("bType").value,
+          title: document.getElementById("bTitle").value.trim(),
+          content: document.getElementById("bContent").value.trim(),
+          url: document.getElementById("bUrl").value.trim(),
+          btnText: document.getElementById("bBtnText").value.trim() || "Ver más"
+        };
+        try {
+          await savePageBlocks(activeBuilderPage, [...blocks, newBlock]);
+          showToast("Bloque guardado y publicado", "success");
+          loadAdminTab();
+        } catch (err) { showToast(err.message, "error"); }
+      });
+
+      document.querySelectorAll("[data-del-block]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-del-block"));
+          await savePageBlocks(activeBuilderPage, blocks.filter((_, i) => i !== idx));
+          showToast("Bloque eliminado", "info");
+          loadAdminTab();
+        });
+      });
+
+      document.querySelectorAll("[data-move-up]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-move-up"));
+          if (idx <= 0) return;
+          const updated = [...blocks];
+          [updated[idx - 1], updated[idx]] = [updated[idx], updated[idx - 1]];
+          await savePageBlocks(activeBuilderPage, updated);
+          loadAdminTab();
+        });
+      });
+
+      document.querySelectorAll("[data-move-down]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-move-down"));
+          if (idx >= blocks.length - 1) return;
+          const updated = [...blocks];
+          [updated[idx + 1], updated[idx]] = [updated[idx], updated[idx + 1]];
+          await savePageBlocks(activeBuilderPage, updated);
+          loadAdminTab();
+        });
+      });
+    }
+
+    async function bindAdminEvents() {
+      if (!isAdmin(currentUser)) return;
+      document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeAdminTab = btn.getAttribute("data-admin-tab");
+          document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadAdminTab();
+        });
+      });
+      await loadAdminTab();
+    }
+
+    // ===== ROUTER =====
+    async function renderRoute() {
+      const appEl = document.getElementById("app");
+      if (!appEl) return;
+
+      const route = (window.location.hash.replace("#", "") || "inicio").split("?")[0];
+      const isEn = currentLang === "en";
+
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("data-route") === route);
+      });
+      document.getElementById("navLinks")?.classList.remove("open");
+
+      recordPageVisit(route);
+
+      if (route === "inicio") {
+        const blocks = await getPageBlocks("inicio");
+        appEl.innerHTML = `
+          <section class="container page-enter">
+            <div class="hero">
+              <span class="badge">${isEn ? "Welcome" : "Bienvenido"}</span>
+              <h1>${isEn ? "Hi, I'm José Fernández" : "Hola, soy José Fernández"}</h1>
+              <p>${isEn
+                ? "Explore my portfolio, digital services, and practical courses — all in one fast, customizable website."
+                : "Explora mi información, servicios digitales y tienda de cursos en una web rápida, adaptable y editable en tiempo real."}</p>
+              <div class="hero-actions">
+                <a href="#acerca" class="btn btn-primary">${isEn ? "About Me" : "Conocer mi info"}</a>
+                <a href="#tienda" class="btn btn-outline">${isEn ? "View Courses" : "Ver Cursos"}</a>
+                <a href="#contacto" class="btn btn-outline">${isEn ? "Contact" : "Contacto"}</a>
+              </div>
+            </div>
+            ${renderDynamicBlocks(blocks)}
+          </section>
+        `;
+        return;
+      }
+
+      if (route === "acerca") {
+        const blocks = await getPageBlocks("acerca");
+        appEl.innerHTML = `
+          <section class="container page-enter">
+            <div class="section-header">
+              <span class="badge">${isEn ? "About Me" : "Acerca de mí"}</span>
+              <h1>${isEn ? "Who I am & what I build" : "Quién soy y qué hago"}</h1>
+              <p>${isEn ? "Passionate about technology, web development, and sharing practical knowledge." : "Apasionado por la tecnología, el desarrollo web y compartir conocimientos prácticos."}</p>
+            </div>
+            <div class="card" style="margin-bottom:20px;">
+              <p>${isEn ? "You can edit and expand this section anytime from the Admin Panel without touching HTML." : "Puedes editar y ampliar esta sección en cualquier momento desde el Panel Admin sin tocar el código HTML."}</p>
+            </div>
+            ${renderDynamicBlocks(blocks)}
+          </section>
+        `;
+        return;
+      }
+
+      if (route === "servicios") {
+        const blocks = await getPageBlocks("servicios");
+        appEl.innerHTML = `
+          <section class="container page-enter">
+            <div class="section-header">
+              <span class="badge">${isEn ? "Services" : "Servicios"}</span>
+              <h1>${isEn ? "How I can help you" : "En qué puedo ayudarte"}</h1>
+            </div>
+            <div class="grid-3" style="margin-bottom:24px;">
+              <div class="card"><h3>${isEn ? "Web Development" : "Desarrollo Web"}</h3><p style="color:var(--text-muted);margin-top:8px;">${isEn ? "Responsive, fast, and modern websites." : "Sitios web rápidos, modernos y adaptables a móvil y PC."}</p></div>
+              <div class="card"><h3>${isEn ? "Tech Consulting" : "Asesoría Digital"}</h3><p style="color:var(--text-muted);margin-top:8px;">${isEn ? "Custom domains, DNS, and Firebase setup." : "Configuración de dominios, DNS y proyectos con Firebase."}</p></div>
+              <div class="card"><h3>${isEn ? "Training & Courses" : "Formación y Cursos"}</h3><p style="color:var(--text-muted);margin-top:8px;">${isEn ? "Step-by-step guides and practical courses." : "Guías paso a paso y cursos prácticos."}</p></div>
+            </div>
+            ${renderDynamicBlocks(blocks)}
+          </section>
+        `;
+        return;
+      }
+
+      if (route === "tienda") { appEl.innerHTML = await renderShopView(); return; }
+      if (route === "contacto") { appEl.innerHTML = renderContactView(); bindContactEvents(); return; }
+
+      if (route === "perfil") {
+        appEl.innerHTML = `
+          <section class="container page-enter">
+            <div class="section-header">
+              <span class="badge">${isEn ? "Profile" : "Perfil"}</span>
+              <h1>${isEn ? "My Account" : "Mi Cuenta"}</h1>
+            </div>
+            ${currentUser ? `
+              <div class="card">
+                <p><strong>${isEn ? "Name" : "Nombre"}:</strong> ${escapeHTML(currentUser.displayName || "—")}</p>
+                <p style="margin-top:8px;"><strong>Email:</strong> ${escapeHTML(currentUser.email || "—")}</p>
+                <p style="margin-top:14px;color:var(--text-muted);">${isEn ? "Here you will see your purchased courses." : "Aquí aparecerán tus cursos adquiridos y accesos."}</p>
+              </div>
+            ` : `<div class="card"><p>${isEn ? "Please sign in to view your profile." : "Inicia sesión para ver tu perfil."}</p></div>`}
+          </section>
+        `;
+        return;
+      }
+
+      if (route === "admin") {
+        appEl.innerHTML = await renderAdminView();
+        await bindAdminEvents();
+        return;
+      }
+
+      window.location.hash = "#inicio";
+    }
+
+    // ===== AUTH UI =====
+    function updateAuthUI(user) {
+      currentUser = user;
+      const loginBtn = document.getElementById("authOpenBtn");
+      const userMenu = document.getElementById("userMenu");
+      const userName = document.getElementById("userDisplayName");
+      const userEmail = document.getElementById("userEmail");
+      const userAvatar = document.getElementById("userAvatar");
+      const adminLinks = document.querySelectorAll(".admin-only");
+
+      if (user) {
+        loginBtn?.classList.add("hidden");
+        userMenu?.classList.remove("hidden");
+        if (userName) userName.textContent = user.displayName || user.email?.split("@")[0] || "Usuario";
+        if (userEmail) userEmail.textContent = user.email || "";
+        if (userAvatar) userAvatar.src = user.photoURL || DEFAULT_AVATAR;
+        const admin = isAdmin(user);
+        adminLinks.forEach((el) => el.classList.toggle("hidden", !admin));
+      } else {
+        loginBtn?.classList.remove("hidden");
+        userMenu?.classList.add("hidden");
+        adminLinks.forEach((el) => el.classList.add("hidden"));
+      }
+    }
+
+    // ===== INIT =====
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+    applyTheme(THEMES.includes(localStorage.getItem("jf_theme")) ? localStorage.getItem("jf_theme") : "dark");
+    applyTranslations();
+
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
+    });
+
+    document.getElementById("langToggle")?.addEventListener("click", () => {
+      currentLang = currentLang === "es" ? "en" : "es";
+      localStorage.setItem("jf_lang", currentLang);
+      applyTranslations();
+      renderRoute();
+    });
+
+    document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
+      document.getElementById("navLinks")?.classList.toggle("open");
+    });
+
+    // Auth Modal Events
+    const modal = document.getElementById("authModal");
+    const openModal = () => modal.classList.remove("hidden");
+    const closeModal = () => modal.classList.add("hidden");
+    document.getElementById("authOpenBtn")?.addEventListener("click", openModal);
+    document.getElementById("authCloseBtn")?.addEventListener("click", closeModal);
+    document.getElementById("authBackdrop")?.addEventListener("click", closeModal);
+
+    const tabs = document.querySelectorAll(".auth-tab");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const mode = tab.getAttribute("data-auth-tab");
+        loginForm.classList.toggle("hidden", mode !== "login");
+        registerForm.classList.toggle("hidden", mode !== "register");
+      });
+    });
+
+    loginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const cred = await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value);
+        await syncUserDoc(cred.user);
+        closeModal();
+        showToast("Sesión iniciada correctamente", "success");
+      } catch (err) { showToast(err.message, "error"); }
+    });
+
+    registerForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, document.getElementById("regEmail").value.trim(), document.getElementById("regPassword").value);
+        await updateProfile(cred.user, { displayName: document.getElementById("regName").value.trim() });
+        await syncUserDoc(cred.user);
+        closeModal();
+        showToast("Cuenta creada con éxito", "success");
+      } catch (err) { showToast(err.message, "error"); }
+    });
+
+    document.getElementById("forgotPasswordBtn")?.addEventListener("click", async () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) { showToast("Escribe tu correo arriba para restablecer la contraseña.", "error"); return; }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast("Te enviamos un enlace para restablecer tu contraseña.", "success");
+      } catch (err) { showToast(err.message, "error"); }
+    });
+
+    document.getElementById("googleLoginBtn")?.addEventListener("click", async () => {
+      try {
+        const cred = await signInWithPopup(auth, googleProvider);
+        await syncUserDoc(cred.user);
+        closeModal();
+        showToast("Conectado con Google", "success");
+      } catch (err) { showToast(err.message, "error"); }
+    });
+
+    document.getElementById("githubLoginBtn")?.addEventListener("click", async () => {
+      try {
+        const cred = await signInWithPopup(auth, githubProvider);
+        await syncUserDoc(cred.user);
+        closeModal();
+        showToast("Conectado con GitHub", "success");
+      } catch (err) { showToast(err.message, "error"); }
+    });
+
+    document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+      await signOut(auth);
+      document.getElementById("userDropdown")?.classList.add("hidden");
+      showToast("Sesión cerrada", "info");
+      window.location.hash = "#inicio";
+    });
+
+    document.getElementById("userMenuBtn")?.addEventListener("click", () => {
+      document.getElementById("userDropdown")?.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#userMenu")) document.getElementById("userDropdown")?.classList.add("hidden");
+    });
+
+    window.addEventListener("hashchange", renderRoute);
+
+    onAuthStateChanged(auth, (user) => {
+      updateAuthUI(user);
+      renderRoute();
+    });
+  </script>
+</body>
+</html>
